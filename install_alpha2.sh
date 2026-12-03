@@ -4,6 +4,8 @@ set -Eeuo pipefail
 umask 077
 
 SERVICE="haier.service"
+# Pelny instalator przed restartem UART: aktualizacja bez startu uslugi.
+DEFER_START="${HAIERPI_DEFER_START:-0}"
 ROOT="${HAIERPI_ROOT:-}"
 ROOT="${ROOT%/}"
 BASE_DIR="${ROOT}/opt/haier"
@@ -23,12 +25,24 @@ fail() { msg "BLAD: $*" >&2; exit 1; }
 [[ "${EUID}" -eq 0 ]] || fail "Uruchom instalator jako root."
 (( $# <= 1 )) || fail "Uzycie: bash install_alpha2.sh [sciezka_do_archiwum]"
 
+# Wspolna blokada z rollback.sh (takze przy instalacji odroczonej).
+command -v flock >/dev/null || fail "Brak flock (util-linux)."
+mkdir -p "$BACKUP_DIR"
+chmod 0700 "$BACKUP_DIR"
+exec 9>"$BACKUP_DIR/.operation.lock"
+flock -n 9 || fail "Trwa inna aktualizacja lub przywracanie HaierPi."
+
 SYSTEMCTL="$(command -v systemctl || true)"
 [[ -n "$SYSTEMCTL" ]] || fail "Nie znaleziono systemctl."
 [[ -f "$BASE_DIR/main.py" && -d "$BASE_DIR/static" && -d "$BASE_DIR/templates" ]] || fail "Brak istniejacej instalacji w $BASE_DIR."
 [[ -f "$BASE_DIR/users.json" && -f "$CONFIG" ]] || fail "Brak users.json lub config.ini."
 [[ -x "$PYTHON" ]] || fail "Brak interpretera Python istniejacej instalacji: $PYTHON"
 "$SYSTEMCTL" cat "$SERVICE" >/dev/null || fail "Nie znaleziono uslugi $SERVICE."
+[[ "$DEFER_START" == 0 || "$DEFER_START" == 1 ]] || fail "HAIERPI_DEFER_START musi wynosic 0 lub 1."
+if [[ "$DEFER_START" == 1 ]]; then
+    [[ "$("$SYSTEMCTL" is-active "$SERVICE" || true)" == inactive ]] || fail "Tryb odroczony wymaga zatrzymanej uslugi."
+    [[ "$("$SYSTEMCTL" is-enabled "$SERVICE" || true)" == disabled ]] || fail "Tryb odroczony wymaga wylaczonego autostartu."
+fi
 
 PYHAIER_DIR="$("$PYTHON" -c 'import sysconfig; print(sysconfig.get_path("purelib"))')/PyHaier"
 [[ "$PYHAIER_DIR" == "$BASE_DIR/env/"* && -d "$PYHAIER_DIR" && ! -L "$PYHAIER_DIR" ]] || fail "Nieprawidlowa lokalizacja PyHaier: $PYHAIER_DIR"
@@ -65,7 +79,11 @@ finish() {
                 fi
                 "$SYSTEMCTL" daemon-reload || true
             fi
-            "$SYSTEMCTL" start "$SERVICE" || msg "UWAGA: Nie udalo sie uruchomic poprzedniej uslugi."
+            if [[ "$DEFER_START" == 0 ]]; then
+                "$SYSTEMCTL" start "$SERVICE" || msg "UWAGA: Nie udalo sie uruchomic poprzedniej uslugi."
+            else
+                "$SYSTEMCTL" disable --now "$SERVICE" >/dev/null 2>&1 || msg "UWAGA: sprawdz stan uslugi."
+            fi
         fi
     fi
     rm -rf -- "$WORK_DIR"
@@ -409,6 +427,27 @@ if [[ -f "$DROPIN" ]]; then
     cp -a "$DROPIN" "$WORK_DIR/previous-dropin.conf"
 fi
 
+# Trwale metadane do pozniejszego rollback (poprzednio drop-in byl tylko w tmp).
+"$PYTHON" - "$BACKUP" "$DROPIN" <<'PY_ROLLBACK_METADATA'
+import base64
+import hashlib
+import json
+from pathlib import Path
+import sys
+archive, dropin = map(Path, sys.argv[1:])
+if dropin.is_symlink() or (dropin.exists() and not dropin.is_file()):
+    raise SystemExit('Nietypowy plik ustawien systemd: ' + str(dropin))
+h = hashlib.sha256()
+with archive.open('rb') as f:
+    for block in iter(lambda: f.read(1024 * 1024), b''):
+        h.update(block)
+meta = {'schema': 1, 'archive_sha256': h.hexdigest(),
+        'dropin_b64': base64.b64encode(dropin.read_bytes()).decode('ascii') if dropin.exists() else None}
+with Path(str(archive) + '.systemd.json').open('x', encoding='utf-8') as f:
+    json.dump(meta, f)
+    f.write('\n')
+PY_ROLLBACK_METADATA
+
 CHANGED=1
 rm -rf -- "$BASE_DIR/HPi"
 cp -a "$STAGE/HPi" "$BASE_DIR/HPi"
@@ -431,7 +470,8 @@ install -m 0600 "$WORK_DIR/config.ini" "$CONFIG"
 chown root:root "$BASE_DIR/main.py" "$BASE_DIR/haierpi_maintenance.py" "$BASE_DIR/smart_anti_onoff.py" "$BASE_DIR/smart_anti_drive.py" "$BASE_DIR/smart_anti_adapter.py" "$BASE_DIR/compressor_cycles.py" "$BASE_DIR/energy_meter.py" "$BASE_DIR/haierpi_energy.py" "$BASE_DIR/haierpi_csv_export.py" "$CONFIG"
 
 # Porzadki w katalogu runtime - bez naruszania env, HPi, bin, users i harmonogramow.
-rm -rf -- "$BASE_DIR/docs" "$BASE_DIR/tests" "$BASE_DIR/tools" "$BASE_DIR/__pycache__"
+rm -rf -- "$BASE_DIR/docs" "$BASE_DIR/tests" "$BASE_DIR/__pycache__"
+# Zachowujemy lokalna diagnostyke w tools/ z pelnego instalatora.
 
 mkdir -p "$(dirname "$DROPIN")"
 UPDATED_DROPIN=1
@@ -444,10 +484,15 @@ SyslogIdentifier=HaierPi
 EOF
 chmod 0644 "$DROPIN"
 "$SYSTEMCTL" daemon-reload
-"$SYSTEMCTL" enable "$SERVICE" >/dev/null
-"$SYSTEMCTL" start "$SERVICE"
-sleep 3
-"$SYSTEMCTL" is-active --quiet "$SERVICE" || fail "Usluga nie uruchomila sie poprawnie."
+if [[ "$DEFER_START" == 0 ]]; then
+    "$SYSTEMCTL" enable "$SERVICE" >/dev/null
+    "$SYSTEMCTL" start "$SERVICE"
+    sleep 3
+    "$SYSTEMCTL" is-active --quiet "$SERVICE" || fail "Usluga nie uruchomila sie poprawnie."
+else
+    [[ "$("$SYSTEMCTL" is-active "$SERVICE" || true)" == inactive ]] || fail "Usluga nie jest zatrzymana."
+    [[ "$("$SYSTEMCTL" is-enabled "$SERVICE" || true)" == disabled ]] || fail "Autostart nie jest wylaczony."
+fi
 
 DESCRIPTION="$("$SYSTEMCTL" show "$SERVICE" -p Description 2>/dev/null || true)"
 DESCRIPTION="${DESCRIPTION#Description=}"
@@ -459,5 +504,9 @@ STOPPED=0
 CHANGED=0
 msg 'HaierPi 1.5 alpha2 - instalacja zakonczona pomyslnie.'
 msg "Kopia poprzedniej wersji: $BACKUP"
-msg 'Status uslugi: active'
-msg 'Po instalacji otworz panel: Zuzycie energii (ostatnia pozycja menu bocznego).'
+if [[ "$DEFER_START" == 0 ]]; then
+    msg 'Status uslugi: active'
+    msg 'Po instalacji otworz panel: Zuzycie energii (ostatnia pozycja menu bocznego).'
+else
+    msg 'Status uslugi: inactive (start odroczony do restartu DietPi).'
+fi
