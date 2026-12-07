@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# HPi: przywracanie pelnej kopii sprzed aktualizacji 1.5.
+# NanoHpi: przywracanie pelnej kopii sprzed aktualizacji 1.5.
 set -Eeuo pipefail
 umask 077
 [[ $EUID -eq 0 ]] || { echo 'BLAD: uruchom jako root.' >&2; exit 1; }
@@ -170,7 +170,7 @@ def prompt(message):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='HPi: przywroc pelna kopie sprzed aktualizacji.')
+    parser = argparse.ArgumentParser(description='NanoHpi: przywroc pelna kopie sprzed aktualizacji.')
     parser.add_argument('--list', action='store_true', help='tylko wyswietl dostepne kopie')
     parser.add_argument('--yes', action='store_true', help='potwierdz przywracanie wskazanej kopii')
     parser.add_argument('archive', nargs='?', help='nazwa kopii w /var/backups/haierpi')
@@ -184,7 +184,7 @@ def main():
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
-            raise RuntimeError('Trwa inna aktualizacja/przywracanie HPi.')
+            raise RuntimeError('Trwa inna aktualizacja/przywracanie NanoHpi.')
         candidates = []
         for path in sorted(BACKUPS.glob('HaierPi_*.tar.gz'), key=lambda p: p.name, reverse=True):
             if not regular(path) or path.stat().st_uid != 0 or path.stat().st_mode & 0o022:
@@ -196,7 +196,7 @@ def main():
                 continue
             candidates.append((path, ver))
         if not candidates:
-            raise ValueError('Brak rozpoznanych kopii zgodnych z HPi 1.4.5 / 1.5.')
+            raise ValueError('Brak rozpoznanych kopii zgodnych z NanoHpi 1.4.5 / 1.5.')
         say('Dostepne kopie (wersja odczytana z main.py):')
         for i, (path, ver) in enumerate(candidates, 1):
             stamp = datetime.datetime.fromtimestamp(path.stat().st_mtime).strftime('%Y-%m-%d %H:%M:%S')
