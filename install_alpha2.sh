@@ -14,11 +14,11 @@ BACKUP_DIR="${ROOT}/var/backups/haierpi"
 DROPIN="${ROOT}/etc/systemd/system/haier.service.d/20-haierpi-15.conf"
 PYTHON="${BASE_DIR}/env/bin/python"
 ARCHIVE_NAME="HaierPi_1.5_alpha2.tar.gz"
-EXPECTED_ARCHIVE_SHA256="d2c925c647193d7e24609a8bcea9d9a3be44b20d338d76e3aae01cea1069e46e"
+EXPECTED_ARCHIVE_SHA256="83541108ae408dd51db3bd55d645ac8c82ae497ef302efd3e065dbb0b3f54501"
 ARCHIVE_URL="${HAIERPI_ARCHIVE_URL:-https://raw.githubusercontent.com/kamilostatek/HPI-1.5/main/HaierPi_1.5_alpha2.tar.gz}"
 # Uzupelniane przez validation/package/build_release.py dla WSZYSTKICH plikow runtime.
 # Szablon bez manifestu odmawia instalacji przed zatrzymaniem uslugi.
-EXPECTED_RUNTIME_JSON='{"HPi/GPIO.py":"7f4068765ecd008b95429730f34c00c0d831db0d13813b300cb2e7ba57e40c1a","HPi/__init__.py":"52388348e137e3919e51ad29fcb747ca2286cc3cf7141b4b16d349a87ba72fac","HPi/board_leds.py":"dead2893961a5a1e835d654ca9972ce94c410dd99966de4cf2a0c1e3a0104e29","PyHaier/Get3way.py":"8e68ca56e1ea755049470be22d75fb41edd37a34f24895f294510993e40d2a20","PyHaier/GetAntifreeze.py":"077574e4f128dd364eb23e00ff5624937e19e287a3442a18328059e6d934f8fa","PyHaier/GetArchError.py":"f192292fe316dfd1e94f8637a3444bd37980479184e7347ff042003c069949ad","PyHaier/GetCHTemp.py":"2734217113beeadbb74f885d0b5b21327baab768e3808dac337416afe3e7fdf3","PyHaier/GetCompInfo.py":"54e851660be482595f64ab302bcb0d30ea75d876d1d797b78594fd7b0a174609","PyHaier/GetDHWCompensation.py":"27ebf0972deda5d677836f669771fc28f3f638880adf662d23950579b0691d99","PyHaier/GetDHWCurTemp.py":"6611d75556ecb990e20e64d10f619c0d30070f62ca8e535741b2614e07ab255d","PyHaier/GetDHWTemp.py":"2d7acaab0bc78c5d57da15c444be0de68881b66f9176372ec647271d4065baec","PyHaier/GetDefrost.py":"a772c74949e4644ba0890d1433f24a3fc71d0ba13ada9285da749f31a8382a45","PyHaier/GetEEVLevel.py":"798117103bdfd76b4c3e188e3af0c9cc24d5ab6388d1a601d29a16967f836cba","PyHaier/GetError.py":"8695338f2f10665f109b3511f17482cb27d935c1194f05762b72802b9c2a2df3","PyHaier/GetFanRpm.py":"c40d88f0b134e6f2c97b2dd95e4dc43edff273c7b45afd52dc671b7208a1e773","PyHaier/GetFirmware.py":"c862b0b15813d262bbaac57b230694bb5fa36c582530594a9d872c9507676de7","PyHaier/GetHeater.py":"a5079736a71086a2b1d280b7a9d1fa70d878198f3f70f15c9e94555bcf2f0c13","PyHaier/GetLastError.py":"fb956adeb7e8452275b4e8d0f8f9bd109dd672e7be9a93baaddfc7c240c58d5f","PyHaier/GetMode.py":"b9d6ea18793aa5343fc62bfcc7b18c54080cd945e4a9be536700585a036b4aed","PyHaier/GetPdPs.py":"6cf2c1be67c8f483c43718ce2aadb4dcb2e2a2a8f151dc0a084475b3d024516c","PyHaier/GetPump.py":"edb90e98573c8630a9c98130b38b0776b76c1c892100f71b9751418fd6c32a3e","PyHaier/GetState.py":"9bee1431daff7db7db3ddca8f16a2f90c439b59724e36a1a3bd4e138fd549351","PyHaier/GetTSatPd.py":"1309a483e7a5999dc16ca4d672c4f0a51777cf11196053e2c49fb58ac35a1dbc","PyHaier/GetTSatPs.py":"69ea7b4493a2a2d8d598d10bd89e244dbc62159decc33cf96adb428fdd004467","PyHaier/GetTao.py":"631d090aa5c294ddd3c10a1e64c20fa3bdaa17195afee4413ee6e3e15256c32d","PyHaier/GetTdTs.py":"415a1daf2a1caa60b53414ff80db1e644a44dafb8fb40b2bba3fbd0bcb7e6411","PyHaier/GetTdef.py":"1b2ab85ded123db8ed8fc707a9bf5d10d697949c7b168d4b3284ff3a386b5fa1","PyHaier/GetTempCompensation.py":"80c8491d68bbe17c232f394ccfe90f790717bf0dfdc9d33433c11c5ca9589390","PyHaier/GetThiTho.py":"98dc002396a5682e2425d85f2fe08bb1489ae32b9a766fe17855199c66ede275","PyHaier/GetTwiTwo.py":"80a1baa7c34552b190447754242c98c3a0d61748bc6763a3415fbb0c3959b821","PyHaier/SetCHTemp.py":"4cfb485b6d70427db92469191cdb04964ad664e738c1d573fbbae293c8dd82b7","PyHaier/SetDHWCompensation.py":"09c5bd6b6347ceadd1dfb62bff9abca00eaa526594ac032eaf8ad1839d686eca","PyHaier/SetDHWTemp.py":"84b70f335c25a5afe967a0a4f601fcdf29a97b414fafe06a8a4da95a8f4d914c","PyHaier/SetHeater.py":"aeb6685221415a310a649196c249ac16c81dc999960caa86aaabac26f34afea5","PyHaier/SetMode.py":"5286a553e00f0c18f07f8dfe7202ca4e8a97ddab4ec130148c51f8df58d9bfb4","PyHaier/SetPump.py":"58895575444315f9643371a80d81587916a3b7afbd297bb9b4ff3ebe3617c4c8","PyHaier/SetState.py":"7c207ce3bb62ee20acba45acde5240bc9c4946ff1d1dcda0f631a5c62990f0a2","PyHaier/SetTempCompensation.py":"daf076be60af1140e583b82e5bdeb190969e8697b49782ef3dd0a18ff04bc11d","PyHaier/__init__.py":"2a01fb1ca913b5c9a88fa974eec715bd4c8fe970696f682359c4810b7662bc23","compressor_cycles.py":"ebdc02eac8452815be8544b234ea833987ecc90137c945b1f32aaeca04d278d0","energy_meter.py":"46f048d79a7ade5f10461e7dfe232f75d9ed618d17da5dd4bf6fb69d72451401","haierpi_csv_export.py":"ec2a9014666c8cb33d005b9eb730d9a6d6c895be56b76bdaad8e953ef9abdfa0","haierpi_energy.py":"63ad23bbecd653d94615317098f696a4546bc0b58dfeffb49282a21464b06389","haierpi_maintenance.py":"c4fb2988979f65346ed29530e5bf45b0e802604da8a82d32c44c05d9914a89ab","main.py":"66bccf3c97ad63148057591d12186e703f4ede863ec5030047d7f4569e349f05","smart_anti_adapter.py":"235d8b8a73df485e35482aa5083131648bd6734de431719035d8c3c9dd437bc1","smart_anti_drive.py":"ceb8aca18a15a5647120ea109cb531fa8ed25c3cbfdb73d8daa7e20e41805272","smart_anti_onoff.py":"9c64db7c9f76af47adf3efe2cd3c338daf00c17f199dea8bd9873c1878343bde","static/bootstrap-icons.woff":"bb1de989b83970f6f4e54de1cd974c5cba55b73582da5e1b225a6d0edf029483","static/bootstrap-icons.woff2":"476adf42b40325098fcfa8b36ab3e769186bb4f6ce6a249753e2e1a9c22bf99e","static/compressor_cycles.js":"fe25671b25511f86fb63858c75054c58c9fdab8876a79ccd4cc03f07a2b73142","static/custom.js":"cbdfd9740b7ce7417f3a4ab0926788dda091b537cf66ac53a858958cfb7c0217","static/dark.css":"6e0212455d51e32f275c960d54454f3c522cdea62ac78f4c746a68f57efaf9c7","static/favicon.ico":"030ca2580ae6c0b33cb255bf6d65f91eedbb0257aa0ad5f6919210451ef721c5","static/flags/en.svg":"452183ba6f1dbbbb18cd85fb66c9cbf751b1c13a805416d9ce6eb8496da71e8a","static/flags/nl.svg":"c62d9b88d2ff9e6476120325e86d79d4cb9c4ddbe6254d6d96bc4fa14f6bfd2b","static/flags/pl.svg":"32abd89415c7bbdef7b1ea61ab9f0adb70736fc0ad2c3261b2ace061ac167c48","static/font.css":"af25ec129fd0a85f5b6656efe8d6fb4ba854d1abdc9e2cd2e426e5c1e493fcdf","static/hpi_status.js":"b60956c879e1a60b8ff63bd8434ed5f13628aa41ea0e6b7b59dea122d2527274","static/icon512_maskable.png":"ae0fb8f9c0222e084dc7ce1780aac2a037db026c65c92295f842d7cee65ed188","static/icon512_rounded.png":"ae0fb8f9c0222e084dc7ce1780aac2a037db026c65c92295f842d7cee65ed188","static/jquery.dark.schedule.css":"d78426f42b3c01891398123cb49823ae38efaae7bc4d16ce65c52e7b3028eb1a","static/jquery.light.schedule.css":"ce753d1a80cb9744114d9a3520b33ac6d2f49defb558e00af9cd4f2a8661929f","static/jquery.schedule2.js":"9104d3217645861514e366f387f6c9dc1f7869c885850c5bfa85bec1aa7d7ecf","static/light.css":"b166631d0898f5fbe179400ea31aeccf0f56a61977cea7d56b3d6464a12fa2df","static/locales/en/translation.json":"6cb3d255525e2c58e333262d00724ab9f6ab185ee8944da3a9f016ebf576b1da","static/locales/nl/translation.json":"5bf2584ab4063ef137b472441eb25acec6c92260711ed8ce7b6fefcc0c6243cf","static/locales/pl/translation.json":"1b20e09707e1b9730cc67e95c93e2d35b10a2308f3914ff15537c1a67f12c885","static/longtouch.js":"5460761802214c68572e428c8fbca07f5d86fc8ee5baad08fbe7029900db6f54","static/manifest.json":"7806be13e203c0adb57792e075fc1b6f3c75c4b55324603bcf976e663fce1e50","static/person.svg":"4ab39c9c7e2b1d1d678435548fb999626d25ea5f8d395a341c4f6971e51a2ff9","static/schematic-front.webp":"941350add0c898f08183c642389d8407a55b3ce07304d8eb599782e97a7bd841","static/schematic-hpi-logo.webp":"2c4af7709d7f3b66de4071198f4b6ff97d28cd20c95b21a21565240767e30045","static/schematic.css":"577f37a5d36b51837be86ff7316c1929533e1c7fafb2e3ff24a863c69d382664","static/schematic.js":"e7c6f711c72ccde68382f7faf09880eac0ba8c2b8c36de45c59bc67962e81e3f","static/scripts.js":"c57ce400ed361c590fb1a4642ece5ec3f0dba5e1d13472f4c7ae3f3835cc2d0f","static/socket.js":"d484e0a739c64e397c1d7dc627c8a45b9a475a83ec32b1b1cd88e8c79c7f3d71","static/styles.css":"abb9231a3ea1db0ce346b44e9c307bee1403ab7e5c87dcba44731055475706ac","static/sweetalert2.min.js":"943ca531cc40261ab2aae143ea52cdf28d889c89b37ea4a65c8647f8604dcc90","static/vendor/LICENSES.md":"63397b0b7b27f92fff63db587ba9f23fd37b345837ff45830355337ee57491bb","static/vendor/bootstrap.bundle-5.3.6.min.js":"cb789b7cec81aa580177e1b3c0561011539974d243d3a1de0d78a1a278015cab","static/vendor/jquery-3.6.0.min.js":"ff1523fb7389539c84c65aba19260648793bb4f5e29329d2ee8804bc37a3fe6e","static/vendor/jquery-ui-1.13.3.min.js":"b30d2234d5e63896d085816e0bd385da43a50f929029ed72e657c19f80bd4a38","static/welcome.js":"cd5711e2c65891553ffcd465df3e520813a87d43539f51c5e52012e4df27f162","templates/base.html":"c4023400f500743f41933002b90ab6cc609e0aa268e3b43b15b6d71a84d7af78","templates/charts.html":"75bf79aa9eca198239ff30248c5e6da38b6f4d4498bca3aa323dea7acbfbb9cb","templates/energy.html":"13aba488acd2d4d959e3c8995245383cc0266f304e56bc3e44501b7244cbf62b","templates/index.html":"d9bb9c2d4a5d6a84a70e919fe3ddfe07864f0f6410bb4d8df2538963b308a9f3","templates/login.html":"e6f5346987a57c45b23d3776c84ffe8c71178931b5cd397c5a3d15a628074bfe","templates/parameters.html":"36ea29a0cbcbba1e723f9d81729bbd07fd1db69e31a9afa3bd926eff45aa9143","templates/restore.html":"dacf1155401674a3b5b9b3ac9e4444cf328a02ba6e93820bdd091adf3f18137f","templates/scheduler.html":"bc37a50b33402121f0118d3ad02a1c5dcc96414ee3ce8cb90659cf31b15c5efe","templates/schematic.html":"af4dc363150c2398c1894e6a9bc972215f512b41f612a436e249fddddc27a249","templates/settings.html":"613a02c7ca175cc05d26f30d4cd89e4d417d39ca908a63d1803f6bba5db4e03e","templates/weblog.html":"e63098517dec97af37a738c8ae7f45ed6477ab53093da665a47df170b79a1b7c"}'
+EXPECTED_RUNTIME_JSON='{"HPi/GPIO.py":"7f4068765ecd008b95429730f34c00c0d831db0d13813b300cb2e7ba57e40c1a","HPi/__init__.py":"52388348e137e3919e51ad29fcb747ca2286cc3cf7141b4b16d349a87ba72fac","HPi/board_leds.py":"dead2893961a5a1e835d654ca9972ce94c410dd99966de4cf2a0c1e3a0104e29","PyHaier/Get3way.py":"8e68ca56e1ea755049470be22d75fb41edd37a34f24895f294510993e40d2a20","PyHaier/GetAntifreeze.py":"077574e4f128dd364eb23e00ff5624937e19e287a3442a18328059e6d934f8fa","PyHaier/GetArchError.py":"f192292fe316dfd1e94f8637a3444bd37980479184e7347ff042003c069949ad","PyHaier/GetCHTemp.py":"2734217113beeadbb74f885d0b5b21327baab768e3808dac337416afe3e7fdf3","PyHaier/GetCompInfo.py":"54e851660be482595f64ab302bcb0d30ea75d876d1d797b78594fd7b0a174609","PyHaier/GetDHWCompensation.py":"27ebf0972deda5d677836f669771fc28f3f638880adf662d23950579b0691d99","PyHaier/GetDHWCurTemp.py":"6611d75556ecb990e20e64d10f619c0d30070f62ca8e535741b2614e07ab255d","PyHaier/GetDHWTemp.py":"2d7acaab0bc78c5d57da15c444be0de68881b66f9176372ec647271d4065baec","PyHaier/GetDefrost.py":"a772c74949e4644ba0890d1433f24a3fc71d0ba13ada9285da749f31a8382a45","PyHaier/GetEEVLevel.py":"798117103bdfd76b4c3e188e3af0c9cc24d5ab6388d1a601d29a16967f836cba","PyHaier/GetError.py":"8695338f2f10665f109b3511f17482cb27d935c1194f05762b72802b9c2a2df3","PyHaier/GetFanRpm.py":"c40d88f0b134e6f2c97b2dd95e4dc43edff273c7b45afd52dc671b7208a1e773","PyHaier/GetFirmware.py":"c862b0b15813d262bbaac57b230694bb5fa36c582530594a9d872c9507676de7","PyHaier/GetHeater.py":"a5079736a71086a2b1d280b7a9d1fa70d878198f3f70f15c9e94555bcf2f0c13","PyHaier/GetLastError.py":"fb956adeb7e8452275b4e8d0f8f9bd109dd672e7be9a93baaddfc7c240c58d5f","PyHaier/GetMode.py":"b9d6ea18793aa5343fc62bfcc7b18c54080cd945e4a9be536700585a036b4aed","PyHaier/GetPdPs.py":"6cf2c1be67c8f483c43718ce2aadb4dcb2e2a2a8f151dc0a084475b3d024516c","PyHaier/GetPump.py":"edb90e98573c8630a9c98130b38b0776b76c1c892100f71b9751418fd6c32a3e","PyHaier/GetState.py":"9bee1431daff7db7db3ddca8f16a2f90c439b59724e36a1a3bd4e138fd549351","PyHaier/GetTSatPd.py":"1309a483e7a5999dc16ca4d672c4f0a51777cf11196053e2c49fb58ac35a1dbc","PyHaier/GetTSatPs.py":"69ea7b4493a2a2d8d598d10bd89e244dbc62159decc33cf96adb428fdd004467","PyHaier/GetTao.py":"631d090aa5c294ddd3c10a1e64c20fa3bdaa17195afee4413ee6e3e15256c32d","PyHaier/GetTdTs.py":"415a1daf2a1caa60b53414ff80db1e644a44dafb8fb40b2bba3fbd0bcb7e6411","PyHaier/GetTdef.py":"1b2ab85ded123db8ed8fc707a9bf5d10d697949c7b168d4b3284ff3a386b5fa1","PyHaier/GetTempCompensation.py":"80c8491d68bbe17c232f394ccfe90f790717bf0dfdc9d33433c11c5ca9589390","PyHaier/GetThiTho.py":"98dc002396a5682e2425d85f2fe08bb1489ae32b9a766fe17855199c66ede275","PyHaier/GetTwiTwo.py":"80a1baa7c34552b190447754242c98c3a0d61748bc6763a3415fbb0c3959b821","PyHaier/SetCHTemp.py":"4cfb485b6d70427db92469191cdb04964ad664e738c1d573fbbae293c8dd82b7","PyHaier/SetDHWCompensation.py":"09c5bd6b6347ceadd1dfb62bff9abca00eaa526594ac032eaf8ad1839d686eca","PyHaier/SetDHWTemp.py":"84b70f335c25a5afe967a0a4f601fcdf29a97b414fafe06a8a4da95a8f4d914c","PyHaier/SetHeater.py":"aeb6685221415a310a649196c249ac16c81dc999960caa86aaabac26f34afea5","PyHaier/SetMode.py":"5286a553e00f0c18f07f8dfe7202ca4e8a97ddab4ec130148c51f8df58d9bfb4","PyHaier/SetPump.py":"58895575444315f9643371a80d81587916a3b7afbd297bb9b4ff3ebe3617c4c8","PyHaier/SetState.py":"7c207ce3bb62ee20acba45acde5240bc9c4946ff1d1dcda0f631a5c62990f0a2","PyHaier/SetTempCompensation.py":"daf076be60af1140e583b82e5bdeb190969e8697b49782ef3dd0a18ff04bc11d","PyHaier/__init__.py":"2a01fb1ca913b5c9a88fa974eec715bd4c8fe970696f682359c4810b7662bc23","compressor_cycles.py":"ebdc02eac8452815be8544b234ea833987ecc90137c945b1f32aaeca04d278d0","energy_meter.py":"46f048d79a7ade5f10461e7dfe232f75d9ed618d17da5dd4bf6fb69d72451401","haierpi_csv_export.py":"ec2a9014666c8cb33d005b9eb730d9a6d6c895be56b76bdaad8e953ef9abdfa0","haierpi_energy.py":"63ad23bbecd653d94615317098f696a4546bc0b58dfeffb49282a21464b06389","haierpi_maintenance.py":"c4fb2988979f65346ed29530e5bf45b0e802604da8a82d32c44c05d9914a89ab","main.py":"66bccf3c97ad63148057591d12186e703f4ede863ec5030047d7f4569e349f05","smart_anti_adapter.py":"235d8b8a73df485e35482aa5083131648bd6734de431719035d8c3c9dd437bc1","smart_anti_drive.py":"ceb8aca18a15a5647120ea109cb531fa8ed25c3cbfdb73d8daa7e20e41805272","smart_anti_onoff.py":"9f5a85f8cae04623a12846a54118c519f228b0076ca0028b398f9523c32b3c5a","static/bootstrap-icons.woff":"bb1de989b83970f6f4e54de1cd974c5cba55b73582da5e1b225a6d0edf029483","static/bootstrap-icons.woff2":"476adf42b40325098fcfa8b36ab3e769186bb4f6ce6a249753e2e1a9c22bf99e","static/compressor_cycles.js":"fe25671b25511f86fb63858c75054c58c9fdab8876a79ccd4cc03f07a2b73142","static/custom.js":"cbdfd9740b7ce7417f3a4ab0926788dda091b537cf66ac53a858958cfb7c0217","static/dark.css":"6e0212455d51e32f275c960d54454f3c522cdea62ac78f4c746a68f57efaf9c7","static/favicon.ico":"030ca2580ae6c0b33cb255bf6d65f91eedbb0257aa0ad5f6919210451ef721c5","static/flags/en.svg":"452183ba6f1dbbbb18cd85fb66c9cbf751b1c13a805416d9ce6eb8496da71e8a","static/flags/nl.svg":"c62d9b88d2ff9e6476120325e86d79d4cb9c4ddbe6254d6d96bc4fa14f6bfd2b","static/flags/pl.svg":"32abd89415c7bbdef7b1ea61ab9f0adb70736fc0ad2c3261b2ace061ac167c48","static/font.css":"af25ec129fd0a85f5b6656efe8d6fb4ba854d1abdc9e2cd2e426e5c1e493fcdf","static/hpi_status.js":"b60956c879e1a60b8ff63bd8434ed5f13628aa41ea0e6b7b59dea122d2527274","static/icon512_maskable.png":"ae0fb8f9c0222e084dc7ce1780aac2a037db026c65c92295f842d7cee65ed188","static/icon512_rounded.png":"ae0fb8f9c0222e084dc7ce1780aac2a037db026c65c92295f842d7cee65ed188","static/jquery.dark.schedule.css":"d78426f42b3c01891398123cb49823ae38efaae7bc4d16ce65c52e7b3028eb1a","static/jquery.light.schedule.css":"ce753d1a80cb9744114d9a3520b33ac6d2f49defb558e00af9cd4f2a8661929f","static/jquery.schedule2.js":"9104d3217645861514e366f387f6c9dc1f7869c885850c5bfa85bec1aa7d7ecf","static/light.css":"b166631d0898f5fbe179400ea31aeccf0f56a61977cea7d56b3d6464a12fa2df","static/locales/en/translation.json":"b8284cd41dd1548c10b7f8568763e5e72dcdbcc35cb144ff75e6c0367593d31d","static/locales/nl/translation.json":"af2589fe2f2f5c137ae59156c180c4894d785be915d6f57659dbb70fd5b99059","static/locales/pl/translation.json":"f49c9f52fbd026851e9028ef9beb585062a510632bf622c956bd3ca6d7d868b4","static/longtouch.js":"5460761802214c68572e428c8fbca07f5d86fc8ee5baad08fbe7029900db6f54","static/manifest.json":"7806be13e203c0adb57792e075fc1b6f3c75c4b55324603bcf976e663fce1e50","static/person.svg":"4ab39c9c7e2b1d1d678435548fb999626d25ea5f8d395a341c4f6971e51a2ff9","static/schematic-front.webp":"941350add0c898f08183c642389d8407a55b3ce07304d8eb599782e97a7bd841","static/schematic-hpi-logo.webp":"2c4af7709d7f3b66de4071198f4b6ff97d28cd20c95b21a21565240767e30045","static/schematic.css":"577f37a5d36b51837be86ff7316c1929533e1c7fafb2e3ff24a863c69d382664","static/schematic.js":"e7c6f711c72ccde68382f7faf09880eac0ba8c2b8c36de45c59bc67962e81e3f","static/scripts.js":"c57ce400ed361c590fb1a4642ece5ec3f0dba5e1d13472f4c7ae3f3835cc2d0f","static/socket.js":"d484e0a739c64e397c1d7dc627c8a45b9a475a83ec32b1b1cd88e8c79c7f3d71","static/styles.css":"abb9231a3ea1db0ce346b44e9c307bee1403ab7e5c87dcba44731055475706ac","static/sweetalert2.min.js":"943ca531cc40261ab2aae143ea52cdf28d889c89b37ea4a65c8647f8604dcc90","static/vendor/LICENSES.md":"63397b0b7b27f92fff63db587ba9f23fd37b345837ff45830355337ee57491bb","static/vendor/bootstrap.bundle-5.3.6.min.js":"cb789b7cec81aa580177e1b3c0561011539974d243d3a1de0d78a1a278015cab","static/vendor/jquery-3.6.0.min.js":"ff1523fb7389539c84c65aba19260648793bb4f5e29329d2ee8804bc37a3fe6e","static/vendor/jquery-ui-1.13.3.min.js":"b30d2234d5e63896d085816e0bd385da43a50f929029ed72e657c19f80bd4a38","static/welcome.js":"cd5711e2c65891553ffcd465df3e520813a87d43539f51c5e52012e4df27f162","templates/base.html":"c4023400f500743f41933002b90ab6cc609e0aa268e3b43b15b6d71a84d7af78","templates/charts.html":"2fa2d43e1a411bbc090772e9be35fa836f4466657239da1c01fb13ca7ad3ab5c","templates/energy.html":"fa8ed1844e7ae698b2892b6f0ce9117c7ebbfbb07e1807c9b25cadd143062f57","templates/index.html":"d9bb9c2d4a5d6a84a70e919fe3ddfe07864f0f6410bb4d8df2538963b308a9f3","templates/login.html":"e6f5346987a57c45b23d3776c84ffe8c71178931b5cd397c5a3d15a628074bfe","templates/parameters.html":"36ea29a0cbcbba1e723f9d81729bbd07fd1db69e31a9afa3bd926eff45aa9143","templates/restore.html":"dacf1155401674a3b5b9b3ac9e4444cf328a02ba6e93820bdd091adf3f18137f","templates/scheduler.html":"bc37a50b33402121f0118d3ad02a1c5dcc96414ee3ce8cb90659cf31b15c5efe","templates/schematic.html":"af4dc363150c2398c1894e6a9bc972215f512b41f612a436e249fddddc27a249","templates/settings.html":"3de31abb8c789825ef8e8aa048fefb626d6913e01b5d730d500b83446dacb5c5","templates/weblog.html":"e63098517dec97af37a738c8ae7f45ed6477ab53093da665a47df170b79a1b7c"}'
 
 msg() { printf '%s\n' "$*"; }
 fail() { msg "BLAD: $*" >&2; exit 1; }
@@ -516,8 +516,108 @@ if [[ "$DESCRIPTION" != 'HaierPi 1.5 alpha2 - heat-pump controller' ]]; then
     fail "systemd nie przyjal nowej nazwy uslugi (Description=$DESCRIPTION)."
 fi
 
+# Rotacja tylko po potwierdzonym starcie uslugi i udanej aktualizacji.
+# Nadal trzymamy wspolna blokade operacji (fd 9). Nie usuwamy kopii
+# w trybie odroczonym, w ktorym nowa usluga nie zostala jeszcze sprawdzona.
 STOPPED=0
 CHANGED=0
+if [[ "$DEFER_START" == 0 ]]; then
+    if ! "$PYTHON" - "$BACKUP_DIR" "$BACKUP" <<'PY_BACKUP_ROTATION'
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+import sys
+
+folder, current = map(Path, sys.argv[1:])
+pattern = re.compile(r'HaierPi_przed_(?:1\.5|rollback)_\d{8}_\d{6}(?:_\d+)?\.tar\.gz')
+
+
+def trusted_file(path):
+    info = path.lstat()
+    return (stat.S_ISREG(info.st_mode) and info.st_uid == os.geteuid()
+            and not info.st_mode & 0o022)
+
+
+def metadata(path):
+    return path.with_name(path.name + '.systemd.json')
+
+
+if (folder.is_symlink() or not folder.is_dir()
+        or folder.stat().st_uid != os.geteuid() or folder.stat().st_mode & 0o022):
+    raise SystemExit('Pominieto rotacje: nietypowy katalog kopii.')
+if (current.parent != folder or not pattern.fullmatch(current.name)
+        or not trusted_file(current) or not trusted_file(metadata(current))):
+    raise SystemExit('Pominieto rotacje: brak bezpiecznej nowej kopii z metadanymi.')
+
+candidates = []
+for path in folder.iterdir():
+    if not pattern.fullmatch(path.name):
+        continue
+    if not trusted_file(path):
+        print('Pominieto nietypowa kopie: ' + path.name, flush=True)
+        continue
+    side = metadata(path)
+    if (side.exists() or side.is_symlink()) and not trusted_file(side):
+        print('Pominieto kopie z nietypowymi metadanymi: ' + path.name, flush=True)
+        continue
+    candidates.append((path.stat().st_mtime_ns, path.name, path))
+
+# Biezaca kopia jest zawsze chroniona, takze po zmianie zegara systemowego.
+previous = sorted((item for item in candidates if item[2] != current), reverse=True)
+keep = {current}
+if previous:
+    second = previous[0][2]
+    keep.add(second)
+    if len(previous) > 1:
+        # Sprawdz druga zachowywana kopie, zanim skasujesz starsze.
+        try:
+            side = metadata(second)
+            if side.exists():
+                meta = json.loads(side.read_text(encoding='utf-8'))
+                digest = hashlib.sha256()
+                with second.open('rb') as stream:
+                    for block in iter(lambda: stream.read(1024 * 1024), b''):
+                        digest.update(block)
+                if meta.get('schema') != 1 or meta.get('archive_sha256') != digest.hexdigest():
+                    raise ValueError('niezgodna suma SHA-256')
+            subprocess.run(['tar', '-tzf', str(second)], stdout=subprocess.DEVNULL, check=True)
+        except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+            raise SystemExit('Pominieto rotacje: nie mozna zweryfikowac drugiej kopii {}: {}'.format(second.name, exc))
+removed = 0
+freed = 0
+errors = 0
+for _, _, path in previous[1:]:
+    try:
+        side = metadata(path)
+        # Ponowna kontrola przed usunieciem, bez podazania za symlinkami.
+        if not trusted_file(path) or ((side.exists() or side.is_symlink()) and not trusted_file(side)):
+            raise ValueError('zmieniony typ lub uprawnienia pliku')
+        size = path.stat().st_size
+        path.unlink()
+        removed += 1
+        freed += size
+        if side.exists():
+            size = side.stat().st_size
+            side.unlink()
+            freed += size
+        print('Usunieto stara kopie: ' + path.name, flush=True)
+    except (OSError, ValueError) as exc:
+        errors += 1
+        print('UWAGA: rotacja {}: {}'.format(path.name, exc), flush=True)
+print('Kopie HaierPi: zachowano {} najnowsze (limit 2), usunieto {}; rozmiar usunietych plikow: {:.1f} MiB.'.format(len(keep), removed, freed / 1048576), flush=True)
+if errors:
+    raise SystemExit(1)
+PY_BACKUP_ROTATION
+    then
+        msg 'UWAGA: Nie udalo sie zakonczyc rotacji kopii. Aktualizacja pozostaje zainstalowana.'
+    fi
+else
+    msg 'Rotacja kopii pominieta: start uslugi odroczony do restartu DietPi.'
+fi
 msg 'HaierPi 1.5 alpha2 - instalacja zakonczona pomyslnie.'
 msg "Kopia poprzedniej wersji: $BACKUP"
 if [[ "$DEFER_START" == 0 ]]; then
