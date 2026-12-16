@@ -395,3 +395,5 @@ REV12 - DOMYSLNE PROGI KARTERU
 REV13: DC default for missing settings; existing choices preserved. Removed cycles heading info icon. Advisor history shows rejected observation starts and reasons; learning criteria unchanged.
 
 REV14 - CO learning: verified DHW preserves CO-off dwell and observation; deferred CO start during DHW. Control gates unchanged. Existing evidence retained.
+
+REV15 - Energy chart tooltips; hover, touch, keyboard; no energy calculation changes.
