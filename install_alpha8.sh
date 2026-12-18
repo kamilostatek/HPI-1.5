@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# NanoHPi 1.5 alpha8 - REV47: startup readiness verification and diagnostic cleanup
+# NanoHPi 1.5 alpha8 - installer
 set -Eeuo pipefail
 umask 077
 
@@ -15,11 +15,11 @@ BACKUP_DIR="${ROOT}/var/backups/haierpi"
 DROPIN="${ROOT}/etc/systemd/system/haier.service.d/20-haierpi-15.conf"
 PYTHON="${BASE_DIR}/env/bin/python"
 ARCHIVE_NAME="HaierPi_1.5_alpha8.tar.gz"
-EXPECTED_ARCHIVE_SHA256="407d831ced28aba3975822cbf8a7eb75a0d2ab0e9062dae6f15c837eb0069a7e"
+EXPECTED_ARCHIVE_SHA256="13e8a2251075815c8b917367bc02c76ddd947629e517c3b83e07a0e22d42aa17"
 ARCHIVE_URL="${HAIERPI_ARCHIVE_URL:-https://raw.githubusercontent.com/kamilostatek/HPI-1.5/main/HaierPi_1.5_alpha8.tar.gz}"
 # Uzupelniane przez validation/package/build_release.py dla WSZYSTKICH plikow runtime.
 # Szablon bez manifestu odmawia instalacji przed zatrzymaniem uslugi.
-EXPECTED_RUNTIME_JSON='{"HPi/GPIO.py":"ba50fa0a264137535b7389a05c45d4e703f73b29cff02f2007bc6962e83df13d","HPi/__init__.py":"bb1e16ce7ce4366ef4969b0892fb41314e525af2f5eff93621858cc188cc4ad3","HPi/board_leds.py":"4f1c41bf69e0e70ef750163168749b6580974443c1d53a1f54f3edd5e7b9caf9","PyHaier/Get3way.py":"8e68ca56e1ea755049470be22d75fb41edd37a34f24895f294510993e40d2a20","PyHaier/GetAntifreeze.py":"077574e4f128dd364eb23e00ff5624937e19e287a3442a18328059e6d934f8fa","PyHaier/GetArchError.py":"f192292fe316dfd1e94f8637a3444bd37980479184e7347ff042003c069949ad","PyHaier/GetCHTemp.py":"2734217113beeadbb74f885d0b5b21327baab768e3808dac337416afe3e7fdf3","PyHaier/GetCompInfo.py":"5cd4df9ececb11bf680bf1dcde679ea8be52f068b53634af20b9a1889f62e67b","PyHaier/GetDHWCompensation.py":"27ebf0972deda5d677836f669771fc28f3f638880adf662d23950579b0691d99","PyHaier/GetDHWCurTemp.py":"6611d75556ecb990e20e64d10f619c0d30070f62ca8e535741b2614e07ab255d","PyHaier/GetDHWMax.py":"bfacf847bbc11a1689c73bf135da65cdde67c057e3bdd0269e8d155c245ef159","PyHaier/GetDHWTemp.py":"2d7acaab0bc78c5d57da15c444be0de68881b66f9176372ec647271d4065baec","PyHaier/GetDefrost.py":"a772c74949e4644ba0890d1433f24a3fc71d0ba13ada9285da749f31a8382a45","PyHaier/GetEEVLevel.py":"798117103bdfd76b4c3e188e3af0c9cc24d5ab6388d1a601d29a16967f836cba","PyHaier/GetError.py":"8695338f2f10665f109b3511f17482cb27d935c1194f05762b72802b9c2a2df3","PyHaier/GetFanRpm.py":"c40d88f0b134e6f2c97b2dd95e4dc43edff273c7b45afd52dc671b7208a1e773","PyHaier/GetFirmware.py":"c862b0b15813d262bbaac57b230694bb5fa36c582530594a9d872c9507676de7","PyHaier/GetHeater.py":"a5079736a71086a2b1d280b7a9d1fa70d878198f3f70f15c9e94555bcf2f0c13","PyHaier/GetLastError.py":"fb956adeb7e8452275b4e8d0f8f9bd109dd672e7be9a93baaddfc7c240c58d5f","PyHaier/GetMode.py":"b9d6ea18793aa5343fc62bfcc7b18c54080cd945e4a9be536700585a036b4aed","PyHaier/GetPdPs.py":"6cf2c1be67c8f483c43718ce2aadb4dcb2e2a2a8f151dc0a084475b3d024516c","PyHaier/GetPump.py":"edb90e98573c8630a9c98130b38b0776b76c1c892100f71b9751418fd6c32a3e","PyHaier/GetState.py":"9bee1431daff7db7db3ddca8f16a2f90c439b59724e36a1a3bd4e138fd549351","PyHaier/GetTSatPd.py":"1309a483e7a5999dc16ca4d672c4f0a51777cf11196053e2c49fb58ac35a1dbc","PyHaier/GetTSatPs.py":"69ea7b4493a2a2d8d598d10bd89e244dbc62159decc33cf96adb428fdd004467","PyHaier/GetTao.py":"631d090aa5c294ddd3c10a1e64c20fa3bdaa17195afee4413ee6e3e15256c32d","PyHaier/GetTdTs.py":"415a1daf2a1caa60b53414ff80db1e644a44dafb8fb40b2bba3fbd0bcb7e6411","PyHaier/GetTdef.py":"1b2ab85ded123db8ed8fc707a9bf5d10d697949c7b168d4b3284ff3a386b5fa1","PyHaier/GetTempCompensation.py":"80c8491d68bbe17c232f394ccfe90f790717bf0dfdc9d33433c11c5ca9589390","PyHaier/GetThiTho.py":"98dc002396a5682e2425d85f2fe08bb1489ae32b9a766fe17855199c66ede275","PyHaier/GetTwiTwo.py":"80a1baa7c34552b190447754242c98c3a0d61748bc6763a3415fbb0c3959b821","PyHaier/SetCHTemp.py":"08ff812dbe3332a6eeea78a3e86ddf370f05de69ed6922c344968d2aadce3a4b","PyHaier/SetDHWCompensation.py":"1c84ef158ecb26a14a890d45b224e304442b4aafadbfe18a47da436eaece00a1","PyHaier/SetDHWMax.py":"8a5424493025ba75a392d46bd156100a173511b8c7a8aff8fdfba53d0708aa80","PyHaier/SetDHWTemp.py":"c826b1a37e554c7b254e14306a0e06ff7850c711c4dc23b41c4bf0abb99b99b0","PyHaier/SetHeater.py":"8f138be5f319f15744abc3e27385b4d1f087a8c5f27db05c1ae781393971be9d","PyHaier/SetMode.py":"5286a553e00f0c18f07f8dfe7202ca4e8a97ddab4ec130148c51f8df58d9bfb4","PyHaier/SetPump.py":"5d3f46a72d394e0c173f8f972c896351c60d4dc9391363481a40b69d4a931068","PyHaier/SetState.py":"04808d0198155837fd055b21b3cc93566079994479c75b82f0dfb76a1ccc69df","PyHaier/SetTempCompensation.py":"683c56585eb9f91caf722f22c050f27ffbd11f42c769b830d9be3b8c078de265","PyHaier/__init__.py":"c5205bc555d01d4e33055f7b6d8462f5f6973a750421ac7b8704c1fc27fd6dbd","PyHaier/frames.py":"4c17c625a30d0b9a0d69630151b29b2e59f5f401e5c0c349ac2134abcc8eb63b","compressor_cycles.py":"ebdc02eac8452815be8544b234ea833987ecc90137c945b1f32aaeca04d278d0","energy_meter.py":"6fe131b25962ea0217ba754aace1e1d53fc84178c015a432054e15d4cc5761ad","haierpi_csv_export.py":"f45b67b32b4f310170a4fa1db844c3e4804b7db597c5387d07650198f4f29a65","haierpi_diagnostics.py":"78dd9763afe41019d3165f3a62bcb538b689bc35238299624f6e0fdc1dba03ed","haierpi_energy.py":"62381f6cc8e3fde9b12786557785f8ec1fbe7d4d81342365e2e2fdf90f87f98f","haierpi_maintenance.py":"f01e6fe8b28a6ba4f7fa69671da1c9592e8a473ea3915b530ec444bd12bd0f4e","haierpi_reference.py":"011a37af7d8b5285ba6b7b979dfce749eb109241113135a62ba885d3b99e1b06","haierpi_storage.py":"65fc345e3295cbdbd5e28d54f2ddeff8882c3530022df3c614285def7f1e5581","main.py":"14f3e2b9789923ef7d421631daa0ef681d5452a88e96af894fa88278908e301d","smart_advisor.py":"46eeac16141dd07c777ea5e67537ccf7dacea8b4210a8524936dbde3bbcc125c","smart_anti_adapter.py":"23bf9c25178588d0040bc205f93872ce3805b2398b502b8173b08228078562e9","smart_anti_drive.py":"4175b9fd69a6be1809b4bae7c0c21a71e10ecb1c645185639ab6ce17f15f5723","smart_anti_onoff.py":"111ba49fe149f315eb42a926eea860e8aad466a5196d93b8c5d98fea36d3a91a","static/advisor.css":"b7bbfede1c83f985ed1cc22f94ee44faf064d6c6e54741d23911a0dd8e9ebc61","static/advisor.js":"73c72e133aa63ecf7da462aef0275af8c9d01b25f089d6cacc010735a2bda8d2","static/backup_settings.js":"ad3afaebcc4acd9c55d3aed3b71b995720ad873741454cb02d6c5f7a30460fcd","static/bootstrap-icons.woff":"bb1de989b83970f6f4e54de1cd974c5cba55b73582da5e1b225a6d0edf029483","static/bootstrap-icons.woff2":"476adf42b40325098fcfa8b36ab3e769186bb4f6ce6a249753e2e1a9c22bf99e","static/compressor_cycles.js":"26ad2fd81bba56be0e468a0750e97081b1cefc4e189590b4d3c6dfd4ad6a6c53","static/custom.js":"a97da897d94933d57f4a06784a499bea8f3fac8677005d1c6b8d775c66345cd8","static/dark.css":"6e0212455d51e32f275c960d54454f3c522cdea62ac78f4c746a68f57efaf9c7","static/diagnostics.css":"fb9950fba09839dec5c120126a2c576cab5333a42f7ca40f0bee23f689a7625f","static/diagnostics.js":"b40a59147b8523b4368326c32cd11357cd969b390b38aa403cb6446ab9b5a013","static/energy-bars.css":"02cd5bb4a6633d93788022d6f3b2e1e981262b63a1f125d1fe00315c0c788d96","static/energy-bars.js":"281518296d2b331e77a74b718a4315f0ede4283161a282d23f89ee24d311ac2a","static/favicon.ico":"7feba57a19460b6c674105a2a7a5f65d55db69415cd74b42beda3d6014e58c81","static/flags/en.svg":"452183ba6f1dbbbb18cd85fb66c9cbf751b1c13a805416d9ce6eb8496da71e8a","static/flags/pl.svg":"32abd89415c7bbdef7b1ea61ab9f0adb70736fc0ad2c3261b2ace061ac167c48","static/font.css":"c86b14f2422c75a482adb3355a34a0d83df7f8f651e1e1798a24406c27b6868b","static/hpi-login-logo.webp":"bac76bad3b3bcd066c16291eea67c876f42466bf220e16ca1e2a2377139247fb","static/hpi_status.js":"18af2ca7b1d60f9fface553a5685166e1b75151e7f01bac912a084f98d7d9d84","static/icon512_maskable.png":"66d194c8759fab1e060e89a5a5b9e0b1337f475abf16f21493017e912db59e90","static/icon512_rounded.png":"2e3bad58e302b667d2519ab2f1d679b4ec9e23849fbdc430451211571f60af43","static/jquery.dark.schedule.css":"d78426f42b3c01891398123cb49823ae38efaae7bc4d16ce65c52e7b3028eb1a","static/jquery.light.schedule.css":"ce753d1a80cb9744114d9a3520b33ac6d2f49defb558e00af9cd4f2a8661929f","static/jquery.schedule2.js":"9104d3217645861514e366f387f6c9dc1f7869c885850c5bfa85bec1aa7d7ecf","static/light.css":"b166631d0898f5fbe179400ea31aeccf0f56a61977cea7d56b3d6464a12fa2df","static/locales/en/translation.json":"0c508f736bd3d6ee865ea603152d43794f9710ef7502f4750ee336b458435ea8","static/locales/pl/translation.json":"a0c642623ce219f43e4a0517361bf218bb32e78e76a29a716c843ddad88ecd20","static/longtouch.js":"5460761802214c68572e428c8fbca07f5d86fc8ee5baad08fbe7029900db6f54","static/manifest.json":"8e2033feda4f0ba7c85e00b5902792e98a7b4ca52e59d3e3935fbd37ee5b53f1","static/person.svg":"4ab39c9c7e2b1d1d678435548fb999626d25ea5f8d395a341c4f6971e51a2ff9","static/scheduler-week.css":"3157f3e5b8022e4848335e363e5a93bd7e14c96cb32d69fde77acaa2355e6660","static/scheduler-week.js":"017e8f40b958b992e1646f984092bf7b97cfcf77ec01815877e95c3348e88962","static/schematic-front.webp":"941350add0c898f08183c642389d8407a55b3ce07304d8eb599782e97a7bd841","static/schematic-hpi-logo.webp":"2c4af7709d7f3b66de4071198f4b6ff97d28cd20c95b21a21565240767e30045","static/schematic.css":"577f37a5d36b51837be86ff7316c1929533e1c7fafb2e3ff24a863c69d382664","static/schematic.js":"0942f9f1614a728df0300d6e1f5158e925d115a37720d644e86bf786b21b6816","static/scripts.js":"2c90defc05c026278ef3803be0da4d6c4ba97d22a1036f91e1c878675f5b7cef","static/socket.js":"9dd1222e5a2ead0dc2a1046bf45ad355067f8eebcb9a6f9d6203ce04de059ae4","static/styles.css":"9627e918df893628ee55d1c9be90e37dbef4385c91217d4caf2ee4014e97eb49","static/sweetalert2.min.js":"943ca531cc40261ab2aae143ea52cdf28d889c89b37ea4a65c8647f8604dcc90","static/vendor/LICENSES.md":"63397b0b7b27f92fff63db587ba9f23fd37b345837ff45830355337ee57491bb","static/vendor/bootstrap.bundle-5.3.6.min.js":"cb789b7cec81aa580177e1b3c0561011539974d243d3a1de0d78a1a278015cab","static/vendor/jquery-3.6.0.min.js":"ff1523fb7389539c84c65aba19260648793bb4f5e29329d2ee8804bc37a3fe6e","static/vendor/jquery-ui-1.13.3.min.js":"b30d2234d5e63896d085816e0bd385da43a50f929029ed72e657c19f80bd4a38","static/weather_advisor.js":"ee613a65385facc037959350ef9cda53e5e8e16df01e76a1e55f4d4ce7602ee9","static/welcome.js":"5cd8c7f4cf3bc82ba2a76956c2dfd9f3776a204bb11ce64f4f08054e3e1d1032","templates/advisor.html":"c391ca35ebad7c3afa90b84eee3a43b5a8cc9dbc0757588e123df3564477e439","templates/backup_settings.html":"25f899332e88955e1288cbcc70c05a74c140f928b213fa48c7cc2b2775ec874c","templates/base.html":"e4f84ddc6b4274badbd8a735d159e363288606236b98df50124580edf4b37138","templates/charts.html":"540320e012c0dbec1dd29a3366eea05777799d38a14c27774f8820608c49f6bc","templates/energy.html":"a83290ece72ee52e7ebbff5bfcc747925c815e8c53e6e72386d82a0bca12f051","templates/index.html":"753290405e4d281dff81a4626ba268f3665898a647872c2324fa6b77216e60c4","templates/login.html":"dff0436ba1224c583e7fc68a9a2b7f611be47a0f2a183ea60bb11d8b1ee0dca6","templates/parameters.html":"446ba0c5bce62955903a522ab4d750c2ae1f636b871e1b88e00b9eb7fdf0ef50","templates/restore.html":"77f51681ab106433fd0c18d0287c45d9686b0b36dd11926b71485b134a8a50e1","templates/scheduler.html":"92dce8c0c55636bfc85e994c37ae13d8cc2fbe67d665c2eba3837d35badf6a13","templates/schematic.html":"30eb9641b6f3cd14584a8460bb42e574fd24fd137c40820f5d424253faffa3e4","templates/service_diagnostics.html":"cd11c916535dd5c1caed155cb2a2165c19a44d62361b9ae76f23e950b55f3e22","templates/settings.html":"7bef2e8df71db6cd1299151af0384ca7f06b45d33e269d7fe3e7df899d8de1ab","templates/weblog.html":"da364110739de0f0b8736939d029e2a708ffd93310d3a8c74284fd92142b5f60","weather_advisor.py":"ecaefb11a6a80ef12c5cdd17be88ba2d5386c930adc636f2c1eaa4124092fbc3"}'
+EXPECTED_RUNTIME_JSON='{"HPi/GPIO.py":"ba50fa0a264137535b7389a05c45d4e703f73b29cff02f2007bc6962e83df13d","HPi/__init__.py":"bb1e16ce7ce4366ef4969b0892fb41314e525af2f5eff93621858cc188cc4ad3","HPi/board_leds.py":"4f1c41bf69e0e70ef750163168749b6580974443c1d53a1f54f3edd5e7b9caf9","PyHaier/Get3way.py":"8e68ca56e1ea755049470be22d75fb41edd37a34f24895f294510993e40d2a20","PyHaier/GetAntifreeze.py":"077574e4f128dd364eb23e00ff5624937e19e287a3442a18328059e6d934f8fa","PyHaier/GetArchError.py":"f192292fe316dfd1e94f8637a3444bd37980479184e7347ff042003c069949ad","PyHaier/GetCHTemp.py":"2734217113beeadbb74f885d0b5b21327baab768e3808dac337416afe3e7fdf3","PyHaier/GetCompInfo.py":"5cd4df9ececb11bf680bf1dcde679ea8be52f068b53634af20b9a1889f62e67b","PyHaier/GetDHWCompensation.py":"27ebf0972deda5d677836f669771fc28f3f638880adf662d23950579b0691d99","PyHaier/GetDHWCurTemp.py":"6611d75556ecb990e20e64d10f619c0d30070f62ca8e535741b2614e07ab255d","PyHaier/GetDHWMax.py":"bfacf847bbc11a1689c73bf135da65cdde67c057e3bdd0269e8d155c245ef159","PyHaier/GetDHWTemp.py":"2d7acaab0bc78c5d57da15c444be0de68881b66f9176372ec647271d4065baec","PyHaier/GetDefrost.py":"a772c74949e4644ba0890d1433f24a3fc71d0ba13ada9285da749f31a8382a45","PyHaier/GetEEVLevel.py":"798117103bdfd76b4c3e188e3af0c9cc24d5ab6388d1a601d29a16967f836cba","PyHaier/GetError.py":"8695338f2f10665f109b3511f17482cb27d935c1194f05762b72802b9c2a2df3","PyHaier/GetFanRpm.py":"c40d88f0b134e6f2c97b2dd95e4dc43edff273c7b45afd52dc671b7208a1e773","PyHaier/GetFirmware.py":"c862b0b15813d262bbaac57b230694bb5fa36c582530594a9d872c9507676de7","PyHaier/GetHeater.py":"a5079736a71086a2b1d280b7a9d1fa70d878198f3f70f15c9e94555bcf2f0c13","PyHaier/GetLastError.py":"fb956adeb7e8452275b4e8d0f8f9bd109dd672e7be9a93baaddfc7c240c58d5f","PyHaier/GetMode.py":"b9d6ea18793aa5343fc62bfcc7b18c54080cd945e4a9be536700585a036b4aed","PyHaier/GetPdPs.py":"6cf2c1be67c8f483c43718ce2aadb4dcb2e2a2a8f151dc0a084475b3d024516c","PyHaier/GetPump.py":"edb90e98573c8630a9c98130b38b0776b76c1c892100f71b9751418fd6c32a3e","PyHaier/GetState.py":"9bee1431daff7db7db3ddca8f16a2f90c439b59724e36a1a3bd4e138fd549351","PyHaier/GetTSatPd.py":"1309a483e7a5999dc16ca4d672c4f0a51777cf11196053e2c49fb58ac35a1dbc","PyHaier/GetTSatPs.py":"69ea7b4493a2a2d8d598d10bd89e244dbc62159decc33cf96adb428fdd004467","PyHaier/GetTao.py":"631d090aa5c294ddd3c10a1e64c20fa3bdaa17195afee4413ee6e3e15256c32d","PyHaier/GetTdTs.py":"415a1daf2a1caa60b53414ff80db1e644a44dafb8fb40b2bba3fbd0bcb7e6411","PyHaier/GetTdef.py":"1b2ab85ded123db8ed8fc707a9bf5d10d697949c7b168d4b3284ff3a386b5fa1","PyHaier/GetTempCompensation.py":"80c8491d68bbe17c232f394ccfe90f790717bf0dfdc9d33433c11c5ca9589390","PyHaier/GetThiTho.py":"98dc002396a5682e2425d85f2fe08bb1489ae32b9a766fe17855199c66ede275","PyHaier/GetTwiTwo.py":"80a1baa7c34552b190447754242c98c3a0d61748bc6763a3415fbb0c3959b821","PyHaier/SetCHTemp.py":"08ff812dbe3332a6eeea78a3e86ddf370f05de69ed6922c344968d2aadce3a4b","PyHaier/SetDHWCompensation.py":"1c84ef158ecb26a14a890d45b224e304442b4aafadbfe18a47da436eaece00a1","PyHaier/SetDHWMax.py":"8a5424493025ba75a392d46bd156100a173511b8c7a8aff8fdfba53d0708aa80","PyHaier/SetDHWTemp.py":"c826b1a37e554c7b254e14306a0e06ff7850c711c4dc23b41c4bf0abb99b99b0","PyHaier/SetHeater.py":"8f138be5f319f15744abc3e27385b4d1f087a8c5f27db05c1ae781393971be9d","PyHaier/SetMode.py":"5286a553e00f0c18f07f8dfe7202ca4e8a97ddab4ec130148c51f8df58d9bfb4","PyHaier/SetPump.py":"5d3f46a72d394e0c173f8f972c896351c60d4dc9391363481a40b69d4a931068","PyHaier/SetState.py":"04808d0198155837fd055b21b3cc93566079994479c75b82f0dfb76a1ccc69df","PyHaier/SetTempCompensation.py":"683c56585eb9f91caf722f22c050f27ffbd11f42c769b830d9be3b8c078de265","PyHaier/__init__.py":"c5205bc555d01d4e33055f7b6d8462f5f6973a750421ac7b8704c1fc27fd6dbd","PyHaier/frames.py":"4c17c625a30d0b9a0d69630151b29b2e59f5f401e5c0c349ac2134abcc8eb63b","compressor_cycles.py":"ebdc02eac8452815be8544b234ea833987ecc90137c945b1f32aaeca04d278d0","energy_meter.py":"6fe131b25962ea0217ba754aace1e1d53fc84178c015a432054e15d4cc5761ad","haierpi_csv_export.py":"f45b67b32b4f310170a4fa1db844c3e4804b7db597c5387d07650198f4f29a65","haierpi_diagnostics.py":"808007a15d5357998bba1461a854e6fa3f7bd7385089e37f43b4f7f56c5d3e9f","haierpi_energy.py":"62381f6cc8e3fde9b12786557785f8ec1fbe7d4d81342365e2e2fdf90f87f98f","haierpi_maintenance.py":"f01e6fe8b28a6ba4f7fa69671da1c9592e8a473ea3915b530ec444bd12bd0f4e","haierpi_reference.py":"011a37af7d8b5285ba6b7b979dfce749eb109241113135a62ba885d3b99e1b06","haierpi_storage.py":"65fc345e3295cbdbd5e28d54f2ddeff8882c3530022df3c614285def7f1e5581","main.py":"14f3e2b9789923ef7d421631daa0ef681d5452a88e96af894fa88278908e301d","smart_advisor.py":"46eeac16141dd07c777ea5e67537ccf7dacea8b4210a8524936dbde3bbcc125c","smart_anti_adapter.py":"23bf9c25178588d0040bc205f93872ce3805b2398b502b8173b08228078562e9","smart_anti_drive.py":"4175b9fd69a6be1809b4bae7c0c21a71e10ecb1c645185639ab6ce17f15f5723","smart_anti_onoff.py":"111ba49fe149f315eb42a926eea860e8aad466a5196d93b8c5d98fea36d3a91a","static/advisor.css":"b7bbfede1c83f985ed1cc22f94ee44faf064d6c6e54741d23911a0dd8e9ebc61","static/advisor.js":"73c72e133aa63ecf7da462aef0275af8c9d01b25f089d6cacc010735a2bda8d2","static/backup_settings.js":"ad3afaebcc4acd9c55d3aed3b71b995720ad873741454cb02d6c5f7a30460fcd","static/bootstrap-icons.woff":"bb1de989b83970f6f4e54de1cd974c5cba55b73582da5e1b225a6d0edf029483","static/bootstrap-icons.woff2":"476adf42b40325098fcfa8b36ab3e769186bb4f6ce6a249753e2e1a9c22bf99e","static/compressor_cycles.js":"26ad2fd81bba56be0e468a0750e97081b1cefc4e189590b4d3c6dfd4ad6a6c53","static/custom.js":"a97da897d94933d57f4a06784a499bea8f3fac8677005d1c6b8d775c66345cd8","static/dark.css":"6e0212455d51e32f275c960d54454f3c522cdea62ac78f4c746a68f57efaf9c7","static/diagnostics.css":"8c3dd93e45ec516e8362e739772e6976cc9ae74e4d3eba4da3c5231198675812","static/diagnostics.js":"c2f76676ace578b1b6a6d7a96c6f8db00f66279ffcc7394490001e014a251c25","static/energy-bars.css":"02cd5bb4a6633d93788022d6f3b2e1e981262b63a1f125d1fe00315c0c788d96","static/energy-bars.js":"281518296d2b331e77a74b718a4315f0ede4283161a282d23f89ee24d311ac2a","static/favicon.ico":"7feba57a19460b6c674105a2a7a5f65d55db69415cd74b42beda3d6014e58c81","static/flags/en.svg":"452183ba6f1dbbbb18cd85fb66c9cbf751b1c13a805416d9ce6eb8496da71e8a","static/flags/pl.svg":"32abd89415c7bbdef7b1ea61ab9f0adb70736fc0ad2c3261b2ace061ac167c48","static/font.css":"c86b14f2422c75a482adb3355a34a0d83df7f8f651e1e1798a24406c27b6868b","static/hpi-login-logo.webp":"bac76bad3b3bcd066c16291eea67c876f42466bf220e16ca1e2a2377139247fb","static/hpi_status.js":"18af2ca7b1d60f9fface553a5685166e1b75151e7f01bac912a084f98d7d9d84","static/icon512_maskable.png":"66d194c8759fab1e060e89a5a5b9e0b1337f475abf16f21493017e912db59e90","static/icon512_rounded.png":"2e3bad58e302b667d2519ab2f1d679b4ec9e23849fbdc430451211571f60af43","static/jquery.dark.schedule.css":"d78426f42b3c01891398123cb49823ae38efaae7bc4d16ce65c52e7b3028eb1a","static/jquery.light.schedule.css":"ce753d1a80cb9744114d9a3520b33ac6d2f49defb558e00af9cd4f2a8661929f","static/jquery.schedule2.js":"9104d3217645861514e366f387f6c9dc1f7869c885850c5bfa85bec1aa7d7ecf","static/light.css":"b166631d0898f5fbe179400ea31aeccf0f56a61977cea7d56b3d6464a12fa2df","static/locales/en/translation.json":"110afe3ee3e281236de77c64cb8e18fcf4236a6e59c601b6d356f83db22452cf","static/locales/pl/translation.json":"e6ac3970599a89b6567e7e056ff492c8c55f08a6564450e606a2d289b0b4c3c7","static/longtouch.js":"5460761802214c68572e428c8fbca07f5d86fc8ee5baad08fbe7029900db6f54","static/manifest.json":"8e2033feda4f0ba7c85e00b5902792e98a7b4ca52e59d3e3935fbd37ee5b53f1","static/person.svg":"4ab39c9c7e2b1d1d678435548fb999626d25ea5f8d395a341c4f6971e51a2ff9","static/scheduler-week.css":"3157f3e5b8022e4848335e363e5a93bd7e14c96cb32d69fde77acaa2355e6660","static/scheduler-week.js":"017e8f40b958b992e1646f984092bf7b97cfcf77ec01815877e95c3348e88962","static/schematic-front.webp":"941350add0c898f08183c642389d8407a55b3ce07304d8eb599782e97a7bd841","static/schematic-hpi-logo.webp":"2c4af7709d7f3b66de4071198f4b6ff97d28cd20c95b21a21565240767e30045","static/schematic.css":"577f37a5d36b51837be86ff7316c1929533e1c7fafb2e3ff24a863c69d382664","static/schematic.js":"0942f9f1614a728df0300d6e1f5158e925d115a37720d644e86bf786b21b6816","static/scripts.js":"8e77816768b12df9b628d2393cb828b84b0daad302d6730e722c40345243040e","static/socket.js":"9dd1222e5a2ead0dc2a1046bf45ad355067f8eebcb9a6f9d6203ce04de059ae4","static/styles.css":"9627e918df893628ee55d1c9be90e37dbef4385c91217d4caf2ee4014e97eb49","static/sweetalert2.min.js":"943ca531cc40261ab2aae143ea52cdf28d889c89b37ea4a65c8647f8604dcc90","static/vendor/LICENSES.md":"63397b0b7b27f92fff63db587ba9f23fd37b345837ff45830355337ee57491bb","static/vendor/bootstrap.bundle-5.3.6.min.js":"cb789b7cec81aa580177e1b3c0561011539974d243d3a1de0d78a1a278015cab","static/vendor/jquery-3.6.0.min.js":"ff1523fb7389539c84c65aba19260648793bb4f5e29329d2ee8804bc37a3fe6e","static/vendor/jquery-ui-1.13.3.min.js":"b30d2234d5e63896d085816e0bd385da43a50f929029ed72e657c19f80bd4a38","static/weather_advisor.js":"ee613a65385facc037959350ef9cda53e5e8e16df01e76a1e55f4d4ce7602ee9","static/welcome.js":"5cd8c7f4cf3bc82ba2a76956c2dfd9f3776a204bb11ce64f4f08054e3e1d1032","templates/advisor.html":"c391ca35ebad7c3afa90b84eee3a43b5a8cc9dbc0757588e123df3564477e439","templates/backup_settings.html":"25f899332e88955e1288cbcc70c05a74c140f928b213fa48c7cc2b2775ec874c","templates/base.html":"3300d614d693942a3ea81d7e73fb15d146864f2a45268dc8543182725eb44a18","templates/charts.html":"540320e012c0dbec1dd29a3366eea05777799d38a14c27774f8820608c49f6bc","templates/energy.html":"a83290ece72ee52e7ebbff5bfcc747925c815e8c53e6e72386d82a0bca12f051","templates/index.html":"753290405e4d281dff81a4626ba268f3665898a647872c2324fa6b77216e60c4","templates/login.html":"dff0436ba1224c583e7fc68a9a2b7f611be47a0f2a183ea60bb11d8b1ee0dca6","templates/parameters.html":"446ba0c5bce62955903a522ab4d750c2ae1f636b871e1b88e00b9eb7fdf0ef50","templates/restore.html":"77f51681ab106433fd0c18d0287c45d9686b0b36dd11926b71485b134a8a50e1","templates/scheduler.html":"92dce8c0c55636bfc85e994c37ae13d8cc2fbe67d665c2eba3837d35badf6a13","templates/schematic.html":"30eb9641b6f3cd14584a8460bb42e574fd24fd137c40820f5d424253faffa3e4","templates/service_diagnostics.html":"d4a6b4aa15ea82bdba86392f0809fc1d0269880238afce7305eb5511db0f6ed1","templates/settings.html":"0c308d6c42bf22a48c2264d823f68d0a2a90c91c8590ab2f308facae231926b4","templates/weblog.html":"da364110739de0f0b8736939d029e2a708ffd93310d3a8c74284fd92142b5f60","weather_advisor.py":"ecaefb11a6a80ef12c5cdd17be88ba2d5386c930adc636f2c1eaa4124092fbc3"}'
 
 msg() { printf '%s\n' "$*"; }
 fail() { msg "BLAD: $*" >&2; exit 1; }
@@ -64,7 +64,7 @@ finish() {
     trap - EXIT
     if (( rc != 0 )); then
         if (( INSTALL_COMMITTED )); then
-            msg "Pliki NanoHPi zainstalowane; pelna gotowosc niepotwierdzona (kod $rc)."
+            msg "Aktualizacja zainstalowana. Gotowosc niepotwierdzona."
         else
             msg "Instalacja nie powiodla sie (kod $rc)."
         fi
@@ -106,6 +106,7 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 
 # 1. Znajdz lub pobierz archiwum, zanim zatrzymasz dzialajaca usluge.
+msg "NanoHPi 1.5 alpha8 - aktualizacja"
 ARCHIVE=""
 if (( $# == 1 )); then
     [[ -f "$1" ]] || fail "Nie ma archiwum: $1"
@@ -122,15 +123,13 @@ if [[ -z "$ARCHIVE" && -z "$ARCHIVE_URL" ]]; then
 fi
 if [[ -z "$ARCHIVE" ]]; then
     command -v curl >/dev/null 2>&1 || fail "Brak curl do pobrania paczki."
-    msg "Pobieram $ARCHIVE_NAME..."
+    msg "Pobieram aktualizacje..."
     ARCHIVE="$WORK_DIR/$ARCHIVE_NAME"
     curl --fail --location --silent --show-error --retry 3 --connect-timeout 20 --max-time 180 \
         --output "$ARCHIVE" "$ARCHIVE_URL" || fail "Nie udalo sie pobrac archiwum z: $ARCHIVE_URL"
-else
-    msg "Uzywam lokalnego archiwum: $ARCHIVE"
 fi
 
-printf '%s  %s\n' "$EXPECTED_ARCHIVE_SHA256" "$ARCHIVE" | sha256sum -c - || fail "Nieprawidlowa suma SHA-256 archiwum."
+printf '%s  %s\n' "$EXPECTED_ARCHIVE_SHA256" "$ARCHIVE" | sha256sum -c --status - || fail "Nieprawidlowa suma SHA-256 archiwum."
 
 # 2. Bezpieczne rozpakowanie TYLKO plikow programu (bez instrukcji, testow, tools, env).
 #    Dodatkowo sprawdzenie wersji kodu, aby nie wgrac przypadkiem starszej paczki.
@@ -222,7 +221,6 @@ main_tree = ast.parse((base / 'main.py').read_bytes(), filename='main.py')
 versions = [ast.literal_eval(node.value) for node in main_tree.body if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'version' for t in node.targets)]
 if versions != ['1.5 alpha8']:
     raise SystemExit('Niezgodna wersja main.py: oczekiwano 1.5 alpha8.')
-print('NanoHPi 1.5 alpha8 REV47: {} plikow, sumy SHA-256 i skladnia OK'.format(len(found)))
 PY
 
 # 3. Przygotuj konfiguracje bez zmiany aktualnie uzywanego pliku.
@@ -424,7 +422,6 @@ if energy_values['mode'] not in ('estimate', 'ha'):
 
 with open(target, 'w', encoding='utf-8', newline='') as fh:
     fh.write(''.join(result))
-print('Konfiguracja: dodano {} brakujacych wpisow; usunieto {} nieuzywanych opcji Smart.'.format(len(added), len(removed)))
 if disable_old_simulation:
     print('Smart byl w symulacji: pozostaje wylaczony. Wlacz Smart Anty On-Off w ustawieniach, aby sterowal pompa.')
 PY
@@ -433,10 +430,9 @@ PY
 mkdir -p "$BACKUP_DIR"
 chmod 0700 "$BACKUP_DIR"
 BACKUP="$BACKUP_DIR/HaierPi_przed_1.5_$(date +%Y%m%d_%H%M%S)_$$.tar.gz"
-msg "Zatrzymuje $SERVICE..."
+msg "Tworze kopie zapasowa..."
 STOPPED=1
 "$SYSTEMCTL" stop "$SERVICE"
-msg "Tworze kopie: $BACKUP"
 tar -czf "$BACKUP" -C "${ROOT}/opt" haier config.ini
 tar -tzf "$BACKUP" >/dev/null || fail "Nie mozna odczytac kopii zapasowej."
 
@@ -466,6 +462,7 @@ with Path(str(archive) + '.systemd.json').open('x', encoding='utf-8') as f:
     f.write('\n')
 PY_ROLLBACK_METADATA
 
+msg "Instaluje aktualizacje..."
 CHANGED=1
 rm -rf -- "$BASE_DIR/HPi"
 cp -a "$STAGE/HPi" "$BASE_DIR/HPi"
@@ -474,7 +471,7 @@ rm -rf -- "$PYHAIER_DIR" "$BASE_DIR/PyHaier"
 cp -a "$STAGE/PyHaier" "$PYHAIER_DIR"
 cp -a "$STAGE/PyHaier" "$BASE_DIR/PyHaier"
 # Check the actual runtime import, not the directory from which bash was invoked.
-check_pyhaier='import PyHaier, pathlib, sys; assert pathlib.Path(PyHaier.__file__).resolve().parent == pathlib.Path(sys.argv[1]).resolve(); assert PyHaier.GetTao([0]*12 + [4095] + [0]*9) == -0.1; assert PyHaier.GetFanRpm([0,0,0,24,34*256]+[0]*17) == [600.0,850.0]; assert PyHaier.GetFanRpm([0]*22) == [0.0,0.0]; assert PyHaier.GetDHWMax([0xDD05,0x3C1E,0,0xDD01,0xDD63,0x541E]) == 49.5; assert PyHaier.SetDHWCompensation([0xDD05,0x3C1E,0,0xDD01,0xDD63,0x541E], 1.0) == [0x0005,0x3C1E,0,1,0x0463,0x5420]; assert PyHaier.SetState([0xDD05,0x3C1E,0,0xDD01,0xDD63,0x541E], "on")[0] == 0x0105; assert PyHaier.SetDHWMax([0xDD05,0x3C1E,0,0xDD01,0xDD64,0x541E], 49.5) == [0x0005,0x3C1E,0,1,0x0163,0x541E]; assert PyHaier.GetCompInfo([0,0,80,45*256,0,0,0,0,0,0,0,0,0,0,250,0x0A55]+[0]*6) == [80,45,2.0,340,25.0]; print("PyHaier OK: " + PyHaier.__file__)'
+check_pyhaier='import PyHaier, pathlib, sys; assert pathlib.Path(PyHaier.__file__).resolve().parent == pathlib.Path(sys.argv[1]).resolve(); assert PyHaier.GetTao([0]*12 + [4095] + [0]*9) == -0.1; assert PyHaier.GetFanRpm([0,0,0,24,34*256]+[0]*17) == [600.0,850.0]; assert PyHaier.GetFanRpm([0]*22) == [0.0,0.0]; assert PyHaier.GetDHWMax([0xDD05,0x3C1E,0,0xDD01,0xDD63,0x541E]) == 49.5; assert PyHaier.SetDHWCompensation([0xDD05,0x3C1E,0,0xDD01,0xDD63,0x541E], 1.0) == [0x0005,0x3C1E,0,1,0x0463,0x5420]; assert PyHaier.SetState([0xDD05,0x3C1E,0,0xDD01,0xDD63,0x541E], "on")[0] == 0x0105; assert PyHaier.SetDHWMax([0xDD05,0x3C1E,0,0xDD01,0xDD64,0x541E], 49.5) == [0x0005,0x3C1E,0,1,0x0163,0x541E]; assert PyHaier.GetCompInfo([0,0,80,45*256,0,0,0,0,0,0,0,0,0,0,250,0x0A55]+[0]*6) == [80,45,2.0,340,25.0]'
 ( cd -- "$BASE_DIR" && "$PYTHON" -B -c "$check_pyhaier" "$BASE_DIR/PyHaier" )
 "$PYTHON" -I -B -c "$check_pyhaier" "$PYHAIER_DIR"
 rm -rf -- "$BASE_DIR/static" "$BASE_DIR/templates"
@@ -620,19 +617,15 @@ for _, _, path in previous[1:]:
             size = side.stat().st_size
             side.unlink()
             freed += size
-        print('Usunieto stara kopie: ' + path.name, flush=True)
     except (OSError, ValueError) as exc:
         errors += 1
         print('UWAGA: rotacja {}: {}'.format(path.name, exc), flush=True)
-print('Kopie NanoHPi: zachowano {} najnowsze (limit 2), usunieto {}; rozmiar usunietych plikow: {:.1f} MiB.'.format(len(keep), removed, freed / 1048576), flush=True)
 if errors:
     raise SystemExit(1)
 PY_BACKUP_ROTATION
     then
         msg 'UWAGA: Nie udalo sie zakonczyc rotacji kopii. Aktualizacja pozostaje zainstalowana.'
     fi
-else
-    msg 'Rotacja kopii pominieta: start uslugi odroczony do restartu DietPi.'
 fi
 # System-wide SD optimisation, separate from the application transaction.
 # Runtime journal is intentionally volatile; old persistent logs are untouched.
@@ -641,17 +634,15 @@ configure_journal_ram() {
     local target="$folder/zz-nanohpi-volatile.conf"
     local temp
     if [[ "$JOURNAL_RAM" == 0 ]]; then
-        msg 'Journald RAM: pominieto (HAIERPI_JOURNAL_RAM=0); istniejace ustawienia bez zmian.'
         return 0
     fi
     if [[ -e "$target" || -L "$target" ]]; then
-        msg "Journald RAM: zachowano istniejaca konfiguracje $target; sprawdz jej zawartosc."
         return 0
     fi
     mkdir -p -- "$folder" || return 1
     temp=$(mktemp "$folder/.nanohpi-volatile.XXXXXXXX") || return 1
     if ! cat > "$temp" <<'JOURNAL_CONFIG'
-# NanoHPi REV7: limit SD writes. Runtime logs disappear after reboot.
+# NanoHPi: limit SD writes. Runtime logs disappear after reboot.
 [Journal]
 Storage=volatile
 RuntimeMaxUse=16M
@@ -664,11 +655,10 @@ JOURNAL_CONFIG
     fi
     rm -f -- "$temp" || true
     if [[ "$DEFER_START" == 1 || -n "$ROOT" ]]; then
-        msg 'Journald RAM: konfiguracja zapisana; aktywacja przy nastepnym starcie systemu.'
         return 0
     fi
     if "$SYSTEMCTL" restart systemd-journald.service && "$SYSTEMCTL" is-active --quiet systemd-journald.service; then
-        msg 'Journald RAM: wlaczono Storage=volatile, limit 16 MiB. Logi ulotne po restarcie.'
+        :
     else
         rm -f -- "$target"
         "$SYSTEMCTL" restart systemd-journald.service || true
@@ -678,8 +668,6 @@ JOURNAL_CONFIG
 if ! configure_journal_ram; then
     msg 'UWAGA: Nie udalo sie wlaczyc Journald RAM. Aktualizacja NanoHPi pozostaje zainstalowana.'
 fi
-msg 'NanoHPi 1.5 alpha8 REV47 - pliki zainstalowane.'
-msg "Kopia poprzedniej wersji: $BACKUP"
 if [[ "$DEFER_START" == 0 ]]; then
     # Verify a current process snapshot rather than merely systemd active.
     # The helper only reads /run and tests the local web listener. Do not
@@ -699,12 +687,12 @@ finally:
 raise SystemExit(result)
 PY_STARTUP_HEALTH
     ); then
-        msg 'NanoHPi 1.5 alpha8 REV47 - instalacja i kontrola gotowosci zakonczone pomyslnie.'
+        :
     else
         rc=$?
         exit "$rc"
     fi
 else
-    msg 'Status uslugi: inactive (start odroczony do restartu DietPi).'
-    msg 'Kontrola komunikacji: odroczona do uruchomienia uslugi.'
+    msg 'Aktualizacja zakonczona. Uruchom ponownie DietPi.'
+    msg 'Usluga i komunikacja: do sprawdzenia po restarcie.'
 fi
