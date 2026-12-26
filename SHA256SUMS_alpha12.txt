@@ -1,0 +1,2 @@
+f2ab4b5998a3001c3fae5eb4334e2fa17863b269181af7f93da9ac635ae8e60b  HaierPi_1.5_alpha12.tar.gz
+f0b3c642076080286e4a8f6aa3bb40e7b4a35f69acfa0140aca3eb4466ebe438  install_alpha12.sh
