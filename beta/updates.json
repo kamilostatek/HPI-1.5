@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "release": {
+    "version": "1.5 beta1",
+    "build": 101,
+    "channel": "beta",
+    "archive": "HaierPi_1.5_beta1.tar.gz",
+    "installer": "install_beta1.sh",
+    "archive_sha256": "014697698836ac85b4b69f07142e66ac6a0e620cb6418e20d626866e27a22459",
+    "installer_sha256": "c484beaa4796d96c45d38a4315f10c574b51d502627771ca60ba2a6859c0acfc",
+    "archive_bytes": 2092849,
+    "notes": {
+      "pl": "Pierwsze wydanie beta: aktualizacje w panelu i powiadomienia o nowych wersjach.",
+      "en": "First beta: in-app updates and new release notifications."
+    }
+  },
+  "signature": "2ALG4qwbpd4VngbKWw5wZH/3gZY3si0pxzSX6h8lyYejmfskYuZZsTypz927tQ3wPsoJfv6jb5P29Zesud74Bw=="
+}
