@@ -10,9 +10,9 @@
     "installer_sha256": "f6eb04e03793c6154e1aa85a95aa4b159d880f47f080f0acd7f9b1aec92a0513",
     "archive_bytes": 2099152,
     "notes": {
-      "pl": "Beta2: poprawka chwilowej zmiany kroju czcionki w Ustawieniach i Serwisie i diagnostyce; wszystkie dotychczasowe poprawki beta1, w tym stany pompy, diagnostyka i obsluga defrostu.",
-      "en": "Beta2: fix transient font switching in Settings and Service & diagnostics; includes all previous beta1 fixes, including pump status, diagnostics and defrost observation."
+      "pl": "Test mechanizmu aktualizacji",
+      "en": "Update mechanism test"
     }
   },
-  "signature": "QOBl+aI4Ycu6cwThC5F7KG2kKxRDNcdxgbWcIuYJllOQq4Uu4NcAES/AH1PUGWL5/6EY9nbL2UJ5UJoMczrlDQ=="
+  "signature": "FDBTdsw134ZACnjwDXNQKafNihjtdPhvp+QRZY148XcuFpKFgM6knS4v8aUkBaishhhDqmBgVWqYHexRYgr2DA=="
 }
