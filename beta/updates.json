@@ -6,13 +6,13 @@
     "channel": "beta",
     "archive": "HaierPi_1.5_beta1.tar.gz",
     "installer": "install_beta1.sh",
-    "archive_sha256": "d108762c7b82de9013996d24134ad56244c693c0408e84b4151f5b9ca3ca3578",
-    "installer_sha256": "6122f49c508a28328e6b75c951f419e62225258922477744e9989b0903a95f5b",
-    "archive_bytes": 2098976,
+    "archive_sha256": "a7b069235c279512829360b81c6094827b41276c337a5725584ca19cc74d15c0",
+    "installer_sha256": "0abebea9a9958f26ccac9f908399d7631f6d1a542d17317fcc38fe2669a7aefa",
+    "archive_bytes": 2099089,
     "notes": {
-      "pl": "Beta1: aktualizacje w panelu, poprawka obserwacji defrostu oraz klasyfikacji komunikatu startowego Werkzeug; uproszczona diagnostyka oraz stany pompy z animacjami ikon, osobnym rozruchem CO i CWU oraz wyrownana wielkoscia ikon; osobne bledy, ostrzezenia i informacje oraz czytelniejsza czcionka dziennika na komputerze.",
-      "en": "Beta1: in-app updates, defrost observation fix and Werkzeug startup notice classification; simplified diagnostics and pump status labels with separate CH and DHW startup, animated icons and consistent icon sizes; separate errors, warnings and information, and more legible desktop log text."
+      "pl": "Beta1: aktualizacje w panelu, poprawka obserwacji defrostu oraz klasyfikacji komunikatu startowego Werkzeug; uproszczona diagnostyka oraz stany pompy z animacjami ikon, osobnym rozruchem CO i CWU oraz wyrownana wielkoscia ikon; osobne bledy, ostrzezenia i informacje oraz czytelniejsza czcionka dziennika na komputerze; poprawka chwilowej zmiany kroju czcionki w ustawieniach i diagnostyce.",
+      "en": "Beta1: in-app updates, defrost observation fix and Werkzeug startup notice classification; simplified diagnostics and pump status labels with separate CH and DHW startup, animated icons and consistent icon sizes; separate errors, warnings and information, and more legible desktop log text; fix transient font switching in settings and diagnostics."
     }
   },
-  "signature": "WUF4WQ0RP3dRN3oG0gT7UTdjlvlppdarOt9sylX+RF9BinZLQSKAKL04wuXNhpQz0NcnyIh+XSedoduXvfEcBg=="
+  "signature": "is++CVRL8RzvNXuRNNJWZ/f8CaEm0ObcEQP/KgBXgel9IHU96s9NRlMhU93p4sybqf9jGk9SbJI0jA8Cj+BRBg=="
 }
