@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "release": {
-    "version": "1.5 beta1",
-    "build": 101,
+    "version": "1.5 beta2",
+    "build": 102,
     "channel": "beta",
-    "archive": "HaierPi_1.5_beta1.tar.gz",
-    "installer": "install_beta1.sh",
-    "archive_sha256": "a7b069235c279512829360b81c6094827b41276c337a5725584ca19cc74d15c0",
-    "installer_sha256": "0abebea9a9958f26ccac9f908399d7631f6d1a542d17317fcc38fe2669a7aefa",
-    "archive_bytes": 2099089,
+    "archive": "HaierPi_1.5_beta2.tar.gz",
+    "installer": "install_beta2.sh",
+    "archive_sha256": "8da2c830a0ac284cfbe7dac975749673b4f75596969aa3b5e913b5a225052919",
+    "installer_sha256": "f6eb04e03793c6154e1aa85a95aa4b159d880f47f080f0acd7f9b1aec92a0513",
+    "archive_bytes": 2099152,
     "notes": {
-      "pl": "Beta1: aktualizacje w panelu, poprawka obserwacji defrostu oraz klasyfikacji komunikatu startowego Werkzeug; uproszczona diagnostyka oraz stany pompy z animacjami ikon, osobnym rozruchem CO i CWU oraz wyrownana wielkoscia ikon; osobne bledy, ostrzezenia i informacje oraz czytelniejsza czcionka dziennika na komputerze; poprawka chwilowej zmiany kroju czcionki w ustawieniach i diagnostyce.",
-      "en": "Beta1: in-app updates, defrost observation fix and Werkzeug startup notice classification; simplified diagnostics and pump status labels with separate CH and DHW startup, animated icons and consistent icon sizes; separate errors, warnings and information, and more legible desktop log text; fix transient font switching in settings and diagnostics."
+      "pl": "Beta2: poprawka chwilowej zmiany kroju czcionki w Ustawieniach i Serwisie i diagnostyce; wszystkie dotychczasowe poprawki beta1, w tym stany pompy, diagnostyka i obsluga defrostu.",
+      "en": "Beta2: fix transient font switching in Settings and Service & diagnostics; includes all previous beta1 fixes, including pump status, diagnostics and defrost observation."
     }
   },
-  "signature": "is++CVRL8RzvNXuRNNJWZ/f8CaEm0ObcEQP/KgBXgel9IHU96s9NRlMhU93p4sybqf9jGk9SbJI0jA8Cj+BRBg=="
+  "signature": "QOBl+aI4Ycu6cwThC5F7KG2kKxRDNcdxgbWcIuYJllOQq4Uu4NcAES/AH1PUGWL5/6EY9nbL2UJ5UJoMczrlDQ=="
 }
