@@ -6,13 +6,13 @@
     "channel": "beta",
     "archive": "HaierPi_1.5_beta1.tar.gz",
     "installer": "install_beta1.sh",
-    "archive_sha256": "014697698836ac85b4b69f07142e66ac6a0e620cb6418e20d626866e27a22459",
-    "installer_sha256": "c484beaa4796d96c45d38a4315f10c574b51d502627771ca60ba2a6859c0acfc",
-    "archive_bytes": 2092849,
+    "archive_sha256": "e4350a1b4d39bae62e2d9cbe5073792e19fa9f3d56194470169d6510712bbc06",
+    "installer_sha256": "3b9f4a4067c2418227e1c8da4b1bfa11854e668781f34ea856f0dbcf8028fbea",
+    "archive_bytes": 2098709,
     "notes": {
-      "pl": "Pierwsze wydanie beta: aktualizacje w panelu i powiadomienia o nowych wersjach.",
-      "en": "First beta: in-app updates and new release notifications."
+      "pl": "Beta1: aktualizacje w panelu, poprawka obserwacji defrostu oraz klasyfikacji komunikatu startowego Werkzeug; uproszczona diagnostyka oraz stany pompy z animacjami ikon, osobnym rozruchem CO i CWU oraz wyrownana wielkoscia ikon.",
+      "en": "Beta1: in-app updates, defrost observation fix and Werkzeug startup notice classification; simplified diagnostics and pump status labels with separate CH and DHW startup, animated icons and consistent icon sizes."
     }
   },
-  "signature": "2ALG4qwbpd4VngbKWw5wZH/3gZY3si0pxzSX6h8lyYejmfskYuZZsTypz927tQ3wPsoJfv6jb5P29Zesud74Bw=="
+  "signature": "ImWM2mE2YKriOZuyUvBX/A9j/T5PUmGPHWlyxrF99/Ng7zEIEGSB1XZ2t+r24lHuBzezJLikDipP425bRHysDA=="
 }
